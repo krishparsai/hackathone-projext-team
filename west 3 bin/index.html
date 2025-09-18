@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3-Bin Waste Segregation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        /* General Styles */
+        i{
+            padding-left: 20px;
+            padding-top: 10px;
+            color: white;
+            cursor: pointer;
+        }
+        :root {
+            --wet-waste-color: #28a745;   /* Green */
+            --dry-waste-color: #007bff;   /* Blue */
+            --hazardous-waste-color: #dc3545; /* Red */
+            --background-color: #0d121c; /* Dark background */
+            --card-background: #1a202d;  /* Slightly lighter dark for cards */
+            --text-color: #e2e8f0;       /* Light text color */
+            --muted-text-color: #94a3b8; /* Muted text for descriptions */
+            --heading-color: #f8fafc;    /* Light heading color */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: var(--muted-text-color);
+        }
+
+        /* Bin Sections */
+        .bins-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .waste-bin {
+            background-color: var(--card-background);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 350px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .waste-bin:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .waste-bin::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+        }
+
+        .wet-waste::before { background-color: var(--wet-waste-color); }
+        .dry-waste::before { background-color: var(--dry-waste-color); }
+        .hazardous-waste::before { background-color: var(--hazardous-waste-color); }
+
+        .waste-bin h2 {
+            font-size: 2rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .wet-waste h2 { color: var(--wet-waste-color); }
+        .dry-waste h2 { color: var(--dry-waste-color); }
+        .hazardous-waste h2 { color: var(--hazardous-waste-color); }
+
+        .bin-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .wet-waste .bin-icon { color: var(--wet-waste-color); }
+        .dry-waste .bin-icon { color: var(--dry-waste-color); }
+        .hazardous-waste .bin-icon { color: var(--hazardous-waste-color); }
+
+        .description {
+            font-size: 1rem;
+            color: var(--muted-text-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .examples {
+            text-align: left;
+        }
+
+        .examples h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .examples ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .examples li {
+            background-color: #2d3748; /* Darker background for list items */
+            border-radius: 5px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--muted-text-color);
+        }
+
+        /* JavaScript Interaction */
+        .waste-bin.active {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .bins-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .waste-bin {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="http://127.0.0.1:5500/neerajweb.html"><i class="fa-solid fa-house"></i></a>
+    <div class="container">
+        <h1>3-Bin Waste Segregation</h1>
+        <p>Properly sorting your waste is the first and most crucial step towards creating cleaner cities and a healthier environment. Learn how to segregate your waste into the three main categories.</p>
+
+        <div class="bins-container">
+
+            <div class="waste-bin wet-waste">
+                <i class="fas fa-leaf bin-icon"></i>
+                <h2>Wet Waste</h2>
+                <p class="description">This category includes all organic and biodegradable waste that can be composted.</p>
+                <div class="examples">
+                    <h3>Examples:</h3>
+                    <ul>
+                        <li>Food scraps (vegetables, fruits, cooked food)</li>
+                        <li>Garden waste (leaves, branches, flowers)</li>
+                        <li>Tea bags and coffee grounds</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="waste-bin dry-waste">
+                <i class="fas fa-recycle bin-icon"></i>
+                <h2>Dry Waste</h2>
+                <p class="description">This category includes all recyclable materials that can be reused or processed to make new products.</p>
+                <div class="examples">
+                    <h3>Examples:</h3>
+                    <ul>
+                        <li>Plastic containers and bottles</li>
+                        <li>Paper and cardboard</li>
+                        <li>Metal cans and glass bottles</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="waste-bin hazardous-waste">
+                <i class="fas fa-biohazard bin-icon"></i>
+                <h2>Hazardous Waste</h2>
+                <p class="description">This includes waste that poses a threat to public health or the environment and requires special disposal.</p>
+                <div class="examples">
+                    <h3>Examples:</h3>
+                    <ul>
+                        <li>Batteries and electronics</li>
+                        <li>Chemicals and old medicines</li>
+                        <li>Medical waste and sharp objects</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for simple interaction (e.g., adding a pulse effect on hover/click)
+        document.addEventListener('DOMContentLoaded', () => {
+            const wasteBins = document.querySelectorAll('.waste-bin');
+
+            wasteBins.forEach(bin => {
+                bin.addEventListener('mouseover', () => {
+                    bin.classList.add('active');
+                });
+
+                bin.addEventListener('mouseout', () => {
+                    bin.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
